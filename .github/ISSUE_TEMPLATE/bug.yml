@@ -1,0 +1,33 @@
+name: Redacted bug report
+description: Report a reproducible bridge problem without mailbox content or secrets.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include API keys, passwords, webhook secrets, service-role keys, raw email bodies, or attachments.
+        Use only redacted identifiers and timestamps.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the observed behavior and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Use test addresses and redact all personal or confidential data.
+    validations:
+      required: true
+  - type: input
+    id: timestamp
+    attributes:
+      label: Approximate UTC timestamp
+      placeholder: 2026-07-24T15:30:00Z
+  - type: input
+    id: redacted_id
+    attributes:
+      label: Redacted Resend or request ID
+      description: Keep only the first and last four characters, for example 6fe5…3abe.

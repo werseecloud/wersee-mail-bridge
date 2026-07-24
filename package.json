@@ -1,0 +1,27 @@
+{
+  "name": "wersee-mail-bridge",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Production Wersee mail platform with realtime inbox, outbound delivery, summaries, automations, AI jobs, MCP, Vercel, Supabase, Render and Resend.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check api/*.mjs lib/*.mjs scripts/*.mjs test/*.mjs scanner/*.mjs mcp/*.mjs public/*.js supabase/functions/_shared/*.js",
+    "ci": "npm run check && npm test",
+    "build": "npm run ci",
+    "token": "node scripts/generate-admin-token.mjs",
+    "credentials": "node scripts/generate-credentials.mjs",
+    "check:dns": "node scripts/check-dns.mjs",
+    "setup:resend": "node scripts/setup-resend.mjs",
+    "verify:resend": "node scripts/verify-inbound-domain.mjs",
+    "backfill": "node scripts/backfill.mjs",
+    "cutover:resend": "node scripts/disable-root-receiving.mjs",
+    "backfill:all": "node scripts/backfill-all.mjs",
+    "publish:github": "bash scripts/publish-github-repo.sh",
+    "check:mcp": "node --check mcp/server.mjs"
+  },
+  "license": "MIT"
+}

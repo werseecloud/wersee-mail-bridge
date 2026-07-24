@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Wersee Mail</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" hidden></div>
+  <section id="auth" class="auth-shell">
+    <form id="login-form" class="auth-card">
+      <div class="brand-mark">W</div>
+      <h1>Wersee Mail</h1>
+      <p>Sign in with the email address that has mail-admin access.</p>
+      <label>Email<input id="login-email" type="email" autocomplete="email" required value="raevenvoge2@gmail.com"></label>
+      <button type="submit">Send secure login link</button>
+      <small id="login-status"></small>
+    </form>
+  </section>
+
+  <div id="app" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">W</span><div><strong>Wersee Mail</strong><small>Realtime control plane</small></div></div>
+      <button class="compose-button" data-action="compose">New message</button>
+      <nav id="nav">
+        <button class="active" data-view="inbox"><span>Inbox</span><b id="count-inbox">0</b></button>
+        <button data-view="priority"><span>Priority</span></button>
+        <button data-view="support"><span>Support</span></button>
+        <button data-view="finance"><span>Finance</span></button>
+        <button data-view="creators"><span>Creators</span></button>
+        <button data-view="security"><span>Security</span></button>
+        <hr>
+        <button data-view="outbox"><span>Sent & queued</span></button>
+        <button data-view="drafts"><span>Drafts</span></button>
+        <button data-view="automations"><span>Automations</span></button>
+        <button data-view="summaries"><span>Summaries</span></button>
+        <button data-view="settings"><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-footer"><span id="connection-dot" class="dot"></span><span id="connection-label">Connecting</span><button id="sign-out">Sign out</button></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div><h1 id="view-title">Inbox</h1><p id="view-subtitle">Live messages from Resend, STRATO and Outlook routing.</p></div>
+        <div class="top-actions"><input id="search" type="search" placeholder="Search sender or subject"><button data-action="refresh">Refresh</button></div>
+      </header>
+      <section id="stats" class="stats"></section>
+      <section id="content" class="content"><div class="loading">Loading…</div></section>
+    </main>
+  </div>
+
+  <dialog id="compose-dialog">
+    <form id="compose-form" method="dialog" class="dialog-card">
+      <header><div><h2 id="compose-title">New message</h2><p id="compose-hint">Send with Resend through the secured Supabase queue.</p></div><button type="button" class="icon-button" data-close-dialog>×</button></header>
+      <input id="compose-reply-id" type="hidden">
+      <label>From<select id="compose-identity" required></select></label>
+      <label>To<input id="compose-to" type="text" placeholder="name@example.com" required></label>
+      <div class="field-row"><label>CC<input id="compose-cc" type="text"></label><label>BCC<input id="compose-bcc" type="text"></label></div>
+      <label>Subject<input id="compose-subject" type="text" maxlength="998"></label>
+      <label>Message<textarea id="compose-text" rows="12" required></textarea></label>
+      <label>Attachments<input id="compose-files" type="file" multiple></label>
+      <div id="compose-file-status" class="file-status"></div>
+      <footer><button type="button" class="secondary" data-action="save-draft">Save draft</button><button type="submit">Send</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="automation-dialog">
+    <form id="automation-form" method="dialog" class="dialog-card wide">
+      <header><div><h2>Create automation</h2><p>Rules are deterministic; AI actions are queued to the configured provider.</p></div><button type="button" class="icon-button" data-close-dialog>×</button></header>
+      <label>Name<input id="automation-name" required maxlength="160"></label>
+      <label>Trigger<select id="automation-trigger"><option value="inbound_received">New inbound email</option><option value="label_applied">Label applied</option><option value="outbound_status">Outbound status changed</option><option value="schedule">Schedule</option><option value="manual">Manual</option></select></label>
+      <label>Condition label<select id="automation-label"><option value="">Any message</option></select></label>
+      <label>Actions<select id="automation-action"><option value="ai_summary">Create AI summary</option><option value="ai_draft_reply">Create AI reply draft</option><option value="add_label">Add Important label</option><option value="move_folder">Move to Support</option><option value="mark_read">Mark read</option></select></label>
+      <footer><button type="submit">Create automation</button></footer>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

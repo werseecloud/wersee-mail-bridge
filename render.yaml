@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: wersee-mail-mcp
+    runtime: docker
+    dockerfilePath: ./mcp/Dockerfile
+    dockerContext: ./mcp
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    plan: starter
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: MCP_ALLOWED_ORIGINS
+        value: https://chatgpt.com,https://chat.openai.com
+
+  - type: web
+    name: wersee-mail-attachment-scanner
+    runtime: docker
+    dockerfilePath: ./scanner/Dockerfile
+    dockerContext: ./scanner
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    plan: starter
+    envVars:
+      - key: SCANNER_TOKEN
+        generateValue: true
+      - key: MAX_SCAN_BYTES
+        value: "24000000"
+      - key: PORT
+        value: "10000"
