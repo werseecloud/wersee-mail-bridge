@@ -1,0 +1,4 @@
+project_id = "wersee-mail-bridge"
+
+[functions.mail-bridge-attachment-scanner]
+verify_jwt = false

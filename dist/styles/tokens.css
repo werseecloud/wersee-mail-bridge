@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "SF Pro Display", Inter, ui-sans-serif, system-ui, sans-serif;
+  --bg: #f7f5f8;
+  --bg-elevated: rgba(255, 255, 255, 0.82);
+  --surface: #ffffff;
+  --surface-2: #f3f1f5;
+  --surface-3: #ebe8ef;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --ink: #17161a;
+  --ink-soft: #5f5c67;
+  --ink-faint: #918d99;
+  --line: rgba(35, 31, 42, 0.10);
+  --line-strong: rgba(35, 31, 42, 0.17);
+  --accent: #7e5bef;
+  --accent-2: #b68df8;
+  --accent-soft: rgba(126, 91, 239, 0.11);
+  --success: #228a60;
+  --success-soft: rgba(34, 138, 96, 0.11);
+  --warning: #b36c12;
+  --warning-soft: rgba(179, 108, 18, 0.12);
+  --error: #ce4651;
+  --error-soft: rgba(206, 70, 81, 0.11);
+  --shadow-xs: 0 1px 2px rgba(25, 20, 31, 0.06);
+  --shadow-sm: 0 8px 24px rgba(36, 27, 49, 0.08);
+  --shadow-md: 0 18px 55px rgba(35, 25, 49, 0.13);
+  --shadow-lg: 0 34px 90px rgba(38, 25, 56, 0.20);
+  --radius-sm: 9px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --rail-width: 72px;
+  --folder-width: 234px;
+  --list-width: 386px;
+  --insight-width: 268px;
+  --transition-fast: 150ms cubic-bezier(.2,.7,.2,1);
+  --transition: 260ms cubic-bezier(.2,.8,.2,1);
+  --transition-spring: 520ms cubic-bezier(.16,1,.3,1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0e10;
+  --bg-elevated: rgba(28, 28, 31, 0.88);
+  --surface: #171719;
+  --surface-2: #1f1f22;
+  --surface-3: #29292d;
+  --surface-glass: rgba(22, 22, 25, 0.78);
+  --ink: #f3f1f5;
+  --ink-soft: #b6b1bc;
+  --ink-faint: #817c87;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --accent: #a488ff;
+  --accent-2: #c6a9ff;
+  --accent-soft: rgba(164, 136, 255, 0.14);
+  --success: #62c79b;
+  --success-soft: rgba(98, 199, 155, 0.12);
+  --warning: #efb55f;
+  --warning-soft: rgba(239, 181, 95, 0.13);
+  --error: #ff7e89;
+  --error-soft: rgba(255, 126, 137, 0.13);
+  --shadow-xs: 0 1px 2px rgba(0,0,0,.3);
+  --shadow-sm: 0 10px 30px rgba(0,0,0,.25);
+  --shadow-md: 0 22px 60px rgba(0,0,0,.38);
+  --shadow-lg: 0 38px 100px rgba(0,0,0,.55);
+}

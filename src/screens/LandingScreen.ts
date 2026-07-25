@@ -1,0 +1,13 @@
+import { WerseeElement, defineElement } from '../core/base-component.js';
+import { emit } from '../core/dom.js';
+import { events } from '../core/events.js';
+import { icon } from '../icons.js';
+
+export class WmLandingScreen extends WerseeElement {
+  protected render(): void {
+    this.innerHTML = `<div class="wm-landing-shell"><wm-landing-nav></wm-landing-nav><main><section class="wm-hero"><div class="wm-hero-copy"><div class="wm-eyebrow"><i></i> Built into your Wersee account</div><h1>Your business email,<br><em>finally under control.</em></h1><p>Send, receive and organise every business conversation from one realtime workspace. Connect Gmail, Microsoft 365 or your own IMAP and SMTP account.</p><div class="wm-hero-actions"><button class="wm-button wm-button--primary wm-button--large" type="button" data-signup>Open Wersee Mail ${icon('chevron',17)}</button><button class="wm-button wm-button--ghost wm-button--large" type="button" data-signin>Sign in with Wersee</button></div><div class="wm-trust-row"><span>${icon('shield',15)} Supabase security</span><span>Realtime inbox</span><span>Malware scanning</span><span>AI-ready</span></div></div><wm-hero-mail-preview></wm-hero-mail-preview></section><wm-feature-grid></wm-feature-grid><section id="automation" class="wm-automation-showcase"><div><span>WORK WITHOUT INBOX CHAOS</span><h2>Turn incoming email into a workflow.</h2><p>Scored labels and deterministic actions keep support, invoices, creators and security messages moving.</p><button class="wm-button wm-button--ghost wm-button--large" type="button" data-signup>Build your mail workspace ${icon('chevron',16)}</button></div><div class="wm-automation-flow"><article><b>01</b><span>${icon('mail',18)}</span><strong>New email</strong><small>Supabase event</small></article><i></i><article><b>02</b><span>${icon('automation',18)}</span><strong>Score & route</strong><small>Rules + AI</small></article><i></i><article><b>03</b><span>${icon('check',18)}</span><strong>Action ready</strong><small>Reply or workflow</small></article></div></section><wm-security-band></wm-security-band></main><footer class="wm-landing-footer"><span>© 2026 Wersee</span><span>Mail infrastructure for the Wersee platform</span></footer></div>`;
+    this.querySelectorAll('[data-signup]').forEach((button) => button.addEventListener('click', () => emit(events.modalOpen, { name: 'auth', payload: { mode: 'signup' } })));
+    this.querySelector('[data-signin]')?.addEventListener('click', () => emit(events.modalOpen, { name: 'auth', payload: { mode: 'signin' } }));
+  }
+}
+defineElement('wm-landing-screen', WmLandingScreen);

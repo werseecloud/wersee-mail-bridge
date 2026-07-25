@@ -1,0 +1,86 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "dub1"
+  ],
+  "functions": {
+    "api/resend-webhook.mjs": {
+      "maxDuration": 300
+    },
+    "api/backfill.mjs": {
+      "maxDuration": 300
+    },
+    "api/attachment.mjs": {
+      "maxDuration": 120,
+      "supportsCancellation": true
+    },
+    "api/raw-email.mjs": {
+      "maxDuration": 120,
+      "supportsCancellation": true
+    },
+    "api/mailbox.mjs": {
+      "maxDuration": 120
+    },
+    "api/automations.mjs": {
+      "maxDuration": 60
+    },
+    "api/summaries.mjs": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/mail",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/inbox",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/legacy-inbox",
+      "destination": "/api/inbox"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
+  ],
+  "buildCommand": "npm install --no-save typescript@5.9.2 && npm run build:frontend",
+  "outputDirectory": "dist"
+}

@@ -1,0 +1,40 @@
+name: Deploy Vercel production
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type DEPLOY_PRODUCTION to start the protected production deployment
+        required: true
+        type: string
+
+concurrency:
+  group: wersee-mail-bridge-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ inputs.confirmation == 'DEPLOY_PRODUCTION' }}
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 25
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run ci
+      - name: Pull production project settings
+        run: npx --yes vercel@56.4.1 pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
+      - name: Build production artifact
+        run: npx --yes vercel@56.4.1 build --prod --token="${{ secrets.VERCEL_TOKEN }}"
+      - name: Deploy prebuilt artifact
+        run: npx --yes vercel@56.4.1 deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}"

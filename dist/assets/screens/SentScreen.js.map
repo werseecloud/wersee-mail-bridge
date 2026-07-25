@@ -1,0 +1,1 @@
+{"version":3,"file":"SentScreen.js","sourceRoot":"","sources":["../../../src/screens/SentScreen.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,aAAa,EAAE,MAAM,2BAA2B,CAAC;AAAC,OAAO,EAAE,kBAAkB,EAAE,MAAM,yBAAyB,CAAC;AACxH,MAAM,OAAO,YAAa,SAAQ,kBAAkB;IAAa,WAAW,GAAC,MAAM,CAAC;IAAW,QAAQ,GAAC,2CAA2C,CAAC;IAAW,UAAU,GAAC,mBAAmB,CAAC;CAAE;AAChM,aAAa,CAAC,gBAAgB,EAAE,YAAY,CAAC,CAAC"}

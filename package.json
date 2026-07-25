@@ -1,0 +1,31 @@
+{
+  "name": "wersee-mail-bridge",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wersee Mail v4: a custom component-based TypeScript email workspace backed by Supabase Auth, Realtime, Storage and Edge Functions.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:frontend": "node scripts/build-frontend.mjs",
+    "build": "npm run check && npm run test && npm run build:frontend",
+    "preview": "python3 -m http.server 4173 -d dist",
+    "test": "node --test",
+    "check": "tsc --noEmit && node --check api/*.mjs lib/*.mjs scripts/*.mjs test/*.mjs scanner/*.mjs mcp/*.mjs supabase/functions/_shared/*.js",
+    "ci": "npm run check && npm test && npm run build:frontend",
+    "token": "node scripts/generate-admin-token.mjs",
+    "credentials": "node scripts/generate-credentials.mjs",
+    "check:dns": "node scripts/check-dns.mjs",
+    "setup:resend": "node scripts/setup-resend.mjs",
+    "verify:resend": "node scripts/verify-inbound-domain.mjs",
+    "backfill": "node scripts/backfill.mjs",
+    "cutover:resend": "node scripts/disable-root-receiving.mjs",
+    "backfill:all": "node scripts/backfill-all.mjs",
+    "publish:github": "bash scripts/publish-github-repo.sh",
+    "check:mcp": "node --check mcp/server.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "license": "MIT"
+}

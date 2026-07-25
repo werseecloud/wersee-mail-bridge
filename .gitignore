@@ -1,0 +1,12 @@
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+.secrets/
+artifacts/
+.supabase/
+supabase/.temp/
+*.log
+.DS_Store
+coverage/
